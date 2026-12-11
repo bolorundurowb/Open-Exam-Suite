@@ -115,7 +115,7 @@ jobs:
     needs: prepare
     if: needs.prepare.outputs.should_release == 'true'
     env:
-      POLYINSTALL_VERSION: v2.0.0
+      POLYINSTALL_VERSION: v3.0.1
     outputs:
       signing: ${{ steps.signing.outputs.status }}
     steps:
@@ -184,7 +184,7 @@ jobs:
           "status=signed" >> $env:GITHUB_OUTPUT
 
       - name: Setup PolyInstall
-        uses: bolorundurowb/PolyInstall/.github/actions/setup-polyinstall@v2.0.0
+        uses: bolorundurowb/PolyInstall/.github/actions/setup-polyinstall@v3.0.1
         with:
           version: ${{ env.POLYINSTALL_VERSION }}
           rid: win-x64
